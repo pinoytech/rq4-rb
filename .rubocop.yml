@@ -1,0 +1,97 @@
+AllCops:
+  TargetRubyVersion: 3.3
+  NewCops: enable
+  SuggestExtensions: false
+  Exclude:
+    - "vendor/**/*"
+    - "tmp/**/*"
+    - "pkg/**/*"
+
+plugins:
+  - rubocop-rspec
+
+inherit_mode:
+  Merge:
+    - AllowedMethods
+    - AllowedPatterns
+
+# Reference data (test vectors ported from upstream rq4 v2.0.1) preserves the
+# original long User-Agent strings exactly; the parity gate is more important
+# than local line-length conventions.
+Layout/LineLength:
+  Max: 200
+
+# Test vector data is a port of upstream; high line count is inherent.
+Metrics/ModuleLength:
+  Max: 250
+  Exclude:
+    - 'lib/rq4/test_vectors.rb'
+
+Metrics/MethodLength:
+  Max: 50
+  Exclude:
+    - 'lib/rq4/evaluator.rb'
+
+Metrics/AbcSize:
+  Max: 80
+  Exclude:
+    - 'lib/rq4/evaluator.rb'
+
+Metrics/CyclomaticComplexity:
+  Max: 40
+  Exclude:
+    - 'lib/rq4/evaluator.rb'
+
+Metrics/PerceivedComplexity:
+  Max: 40
+  Exclude:
+    - 'lib/rq4/evaluator.rb'
+
+# The :method field on Input overrides Data#method intentionally; this is
+# the correct name for the HTTP method on a request input.
+Lint/DataDefineOverride:
+  Enabled: false
+
+# LoadError rescues in the Rakefile and lib are intentional (optional
+# dev/runtime deps); comment to explain and disable the cop there.
+Lint/SuppressedException:
+  Exclude:
+    - 'Rakefile'
+    - 'lib/**/*.rb'
+
+# The test-vectors spec is mandated by the rq4 spec to use the
+# canonical-runner RSpec pattern. Several RSpec cops flag the pattern as a
+# style choice; we accept the warnings because the pattern is the contract.
+RSpec/DescribeClass:
+  Enabled: false
+RSpec/LeakyLocalVariable:
+  Enabled: false
+RSpec/MultipleExpectations:
+  Max: 8
+RSpec/MultipleDescribes:
+  Enabled: false
+RSpec/ExampleLength:
+  Max: 20
+RSpec/SpecFilePathFormat:
+  Enabled: false
+RSpec/MultipleMemoizedHelpers:
+  Enabled: false
+RSpec/ContextWording:
+  Enabled: false
+RSpec/RepeatedDescription:
+  Enabled: false
+RSpec/VerifiedDoubles:
+  Enabled: false
+RSpec/ExpectOutput:
+  Enabled: false
+Metrics/BlockLength:
+  Max: 35
+
+# `Rq4::S` and similar namespaces are public API names, not undocumented
+# internal modules. The YARD-style comment requirement is noise here.
+Style/Documentation:
+  Enabled: false
+  Exclude:
+    - 'spec/**/*'
+    - 'lib/rq4s.rb'
+    - 'lib/rq4/version.rb'

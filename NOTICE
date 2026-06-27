@@ -1,0 +1,5 @@
+This gem is a Ruby port of the rq4 reference implementation.
+
+Original work Copyright (c) 2026 Anton Zaytsev, licensed under MIT.
+See https://github.com/rozetyp/rq4 for the specification, the TypeScript
+reference implementation, and the live demo at https://rq4.dev.
